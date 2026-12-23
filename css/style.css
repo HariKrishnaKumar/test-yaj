@@ -791,8 +791,8 @@
     }
     
     .partner-card {
-        flex: 0 0 350px;
-        min-height: 252px;
+        flex: 0 0 250px;
+        min-height: 30px;
         margin-right: var(--card-gap);
         display: flex;
         flex-direction: column;
