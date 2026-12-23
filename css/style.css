@@ -484,8 +484,10 @@
     
     .service-card {
         position: relative;
-        height: auto;
+        width: 389.3px;
+        height: 243.31px;
         min-width: 0;
+        max-width: 100%;
         display: flex;
         flex-direction: column;
         border-radius: var(--card-radius);
