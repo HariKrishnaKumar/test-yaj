@@ -295,6 +295,7 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
+        object-position: center;
         display: block;
         transition: transform .4s ease;
     }
@@ -447,15 +448,14 @@
         border: 1px solid var(--gold);
         border-radius: 30px;
     }
-    
-    .partner-content {
+    /* .partner-content {
         align-items: center;
         justify-content: center;
         flex: 1;
         min-width: 0;
         display: flex;
         padding: 18px 20px 22px;
-    }
+    } */
     /* ===================================
    SERVICES
 =================================== */
@@ -790,7 +790,7 @@
     
     .partner-card {
         flex: 0 0 350px;
-        min-height: 280px;
+        min-height: 252px;
         margin-right: var(--card-gap);
         display: flex;
         flex-direction: column;
@@ -1356,7 +1356,7 @@
         }
         .partner-card {
             flex: 0 0 260px;
-            min-height: 280px;
+            min-height: 252px;
             margin-right: 22px;
         }
         .values {
