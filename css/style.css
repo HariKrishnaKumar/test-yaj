@@ -20,6 +20,11 @@
         color: #fff;
         overflow-x: hidden;
     }
+    /* Keep anchor destinations clear of the fixed header */
+    
+    section[id] {
+        scroll-margin-top: 137px;
+    }
     /* ===================================
    VARIABLES
 =================================== */
@@ -105,7 +110,6 @@
         backdrop-filter: blur(18px);
         background: rgba(0, 0, 0, .35);
         border-bottom: 1px solid rgba(255, 255, 255, .08);
-        overflow-x: hidden;
     }
     
     .logo {
@@ -172,7 +176,7 @@
     
     .nav-dropdown.open .nav-dropdown-toggle::after,
     .nav-dropdown:hover .nav-dropdown-toggle::after {
-        transform: rotate(225deg) translate(-2px, -1px);
+        transform: rotate(135deg) translateY(-2px);
     }
     
     .dropdown-menu {
@@ -1209,6 +1213,9 @@
     }
     
     @media(max-width:991px) {
+        section[id] {
+            scroll-margin-top: 87px;
+        }
         .about,
         .why-what {
             grid-template-columns: 1fr;
@@ -1234,6 +1241,8 @@
             top: 100%;
             left: 100%;
             width: min(280px, 92vw);
+            max-height: calc(100vh - 100%);
+            max-height: calc(100dvh - 100%);
             gap: 22px;
             background: #111;
             flex-direction: column;
@@ -1241,6 +1250,9 @@
             transition: .4s;
             align-items: flex-start;
             font-size: .9rem;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
         .nav-links.active {
             left: 0;
