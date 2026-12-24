@@ -263,6 +263,12 @@ const revealElements = document.querySelectorAll(
     ".about, .services, .partners, .why-yajurvedh, .advantage, .why-what, .contact, .stat-card, .service-card, .adv-card"
 );
 
+revealElements.forEach(item => {
+
+    item.classList.add("reveal-item");
+
+});
+
 function revealOnScroll() {
 
     revealElements.forEach(item => {
@@ -275,25 +281,13 @@ function revealOnScroll() {
 
         if (top < windowHeight - 100) {
 
-            item.style.opacity = "1";
-            item.style.transform =
-                "translateY(0)";
+            item.classList.add("is-visible");
 
         }
 
     });
 
 }
-
-revealElements.forEach(item => {
-
-    item.style.opacity = "0";
-    item.style.transform =
-        "translateY(60px)";
-    item.style.transition =
-        "all .8s ease";
-
-});
 
 window.addEventListener(
     "scroll",

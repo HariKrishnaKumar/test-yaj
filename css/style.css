@@ -25,6 +25,26 @@
     section[id] {
         scroll-margin-top: 137px;
     }
+    /* Scroll reveal: uses translate so it never overrides card hover transforms */
+    
+    .reveal-item {
+        opacity: 0;
+    }
+    
+    .reveal-item.is-visible {
+        animation: revealItem .8s ease both;
+    }
+    
+    @keyframes revealItem {
+        from {
+            opacity: 0;
+            translate: 0 60px;
+        }
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
     /* ===================================
    VARIABLES
 =================================== */
@@ -419,12 +439,15 @@
         align-items: center;
     }
     
+    .about-image {
+        padding-top: 100px;
+    }
+    
     .about-image img {
         width: 100%;
         display: block;
         height: auto;
         border-radius: 25px;
-        padding-top: 100px;
     }
     
     .about-content h2 {
@@ -630,13 +653,13 @@
     }
     
     .why-card-title {
-        position: absolute;
-        bottom: 100%;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
+        position: relative;
+        top: 0;
+        transform: none;
+        width: auto;
+        margin: 16px var(--card-pad) 0;
         text-align: center;
-        margin-bottom: 12px;
+        transition: top .35s ease;
         z-index: 10;
     }
     
@@ -649,7 +672,7 @@
         text-align: center;
         min-height: calc(var(--card-heading-line) * 2em);
         display: flex;
-        align-items: flex-end;
+        align-items: center;
         justify-content: center;
         word-break: normal;
         overflow-wrap: break-word;
@@ -721,19 +744,6 @@
             border-color: var(--gold);
             box-shadow: 0 0 20px rgba(200, 169, 106, .20);
             transform: translateY(-8px);
-        }
-        .why-card:hover {
-            border-color: var(--gold1);
-            box-shadow: 0 0 20px rgba(200, 169, 106, .18);
-            transform: translateY(-6px);
-        }
-        .why-card:hover .why-card-image img {
-            transform: scale(1.05);
-        }
-        .why-card:hover .why-card-details {
-            opacity: 1;
-            visibility: visible;
-            margin-top: 15px;
         }
     }
     /* ===================================
@@ -898,6 +908,35 @@
         object-fit: cover;
         display: block;
         transition: transform .4s ease;
+    }
+    /* Desktop hover animation matches Programs Offered; tablet/mobile stay in normal flow */
+    
+    @media(min-width:1201px) {
+        .why-card {
+            transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+        }
+        .why-card-details {
+            margin-top: 12px;
+        }
+        .why-card-image img {
+            transition: .6s;
+        }
+        .why-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(200, 169, 106, .20);
+            transform: translateY(-8px);
+        }
+        .why-card:hover .why-card-image img {
+            transform: scale(1.1);
+        }
+        .why-card:hover .why-card-title {
+            top: calc(-100% - 10px);
+        }
+        .why-card:hover .why-card-details {
+            opacity: 1;
+            visibility: visible;
+            margin-top: 10px;
+        }
     }
     /* ===================================
    ADVANTAGE
@@ -1157,8 +1196,8 @@
     /* ===================================
    RESPONSIVE
 =================================== */
-    
     /* Reveal card content in normal flow on tablet/mobile/touch sizes */
+    
     @media(max-width:1200px) {
         .service-grid {
             justify-items: center;
@@ -1195,7 +1234,7 @@
             padding: 0 var(--card-pad) var(--card-pad);
         }
     }
-
+    
     @media(min-width:601px) and (max-width:1200px) {
         .nav-links {
             gap: 16px;
@@ -1255,7 +1294,7 @@
             overscroll-behavior: contain;
         }
         .nav-links.active {
-            left: 0;
+            left: 120px;
         }
         .nav-dropdown,
         .nav-dropdown-toggle {
@@ -1418,7 +1457,7 @@
             align-items: center;
         }
     }
-
+    
     @media(max-width:600px) {
         .stats,
         .service-grid,
